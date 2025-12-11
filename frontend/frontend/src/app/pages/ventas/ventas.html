@@ -1,0 +1,126 @@
+<div class="container">
+  <h2>Gestión de Ventas</h2>
+
+  <!-- FORMULARIO -->
+  <div class="formulario">
+
+    <div class="campo">
+      <label>Cliente</label>
+      <div class="input-btn">
+        <input type="text" [value]="ventaSeleccionada.idCliente || ''" readonly>
+        <button (click)="mostrarModalClientes = true">Buscar</button>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>Producto</label>
+      <div class="input-btn">
+        <input type="text" [value]="ventaSeleccionada.productoNombre || ''" readonly>
+        <button (click)="mostrarModalProductos = true">Buscar</button>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>Cantidad</label>
+      <input type="number" [(ngModel)]="ventaSeleccionada.cantidad">
+    </div>
+
+    <div class="campo">
+      <label>Precio Unitario</label>
+      <input type="number" [(ngModel)]="ventaSeleccionada.precioUnitario">
+    </div>
+
+    <div class="campo">
+      <label>Fecha Venta</label>
+      <input type="date" [(ngModel)]="ventaSeleccionada.fechaVenta">
+    </div>
+
+    <div class="campo">
+      <label>Sucursal</label>
+      <input type="text" [(ngModel)]="ventaSeleccionada.sucursal">
+    </div>
+
+    <div class="botones-form">
+      <button class="btn-guardar" (click)="guardarVenta()">Guardar</button>
+      <button class="btn-limpiar" (click)="limpiarSeleccion()">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- BUSQUEDA -->
+  <div class="busqueda">
+    <input type="text" placeholder="Buscar..." [(ngModel)]="busqueda">
+  </div>
+
+  <!-- TABLA -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Sucursal</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let v of ventasFiltradas">
+        <td>{{ v.idVenta }}</td>
+        <td>{{ v.idCliente }}</td>
+        <td>{{ v.productoNombre }}</td>
+        <td>{{ v.cantidad }}</td>
+        <td>{{ v.precioUnitario }}</td>
+        <td>{{ v.sucursal }}</td>
+        <td>{{ v.fechaVenta }}</td>
+        <td>
+          <button class="btn-eliminar" (click)="eliminarVenta(v)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL CLIENTES -->
+<div class="modal" *ngIf="mostrarModalClientes">
+  <div class="modal-content">
+    <h3>Seleccionar Cliente</h3>
+
+    <input type="text" class="modal-search" placeholder="Buscar..."
+           [(ngModel)]="textoBusquedaCliente"
+           (input)="busCliente()">
+
+    <ul>
+      <li *ngFor="let c of clientesFiltrados" (click)="seleccionarCliente(c)">
+        {{ c.idCliente }} - {{ c.nombre }}
+      </li>
+    </ul>
+
+    <button class="modal-btn" (click)="mostrarModalClientes = false">
+      Cerrar
+    </button>
+  </div>
+</div>
+
+<!-- MODAL PRODUCTOS -->
+<div class="modal" *ngIf="mostrarModalProductos">
+  <div class="modal-content">
+    <h3>Seleccionar Producto</h3>
+
+    <input type="text" class="modal-search" placeholder="Buscar..."
+           [(ngModel)]="textoBusquedaProducto"
+           (input)="busProducto()">
+
+    <ul>
+      <li *ngFor="let p of productosFiltrados" (click)="seleccionarProducto(p)">
+        {{ p.idProducto }} - {{ p.nombre }}
+      </li>
+    </ul>
+
+    <button class="modal-btn" (click)="mostrarModalProductos = false">
+      Cerrar
+    </button>
+  </div>
+</div>

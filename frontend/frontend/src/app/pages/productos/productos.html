@@ -1,0 +1,52 @@
+<div class="productos-container">
+
+  <h1>Gestión de Productos</h1>
+
+  <!-- Formulario en card -->
+  <div class="card formulario">
+    <h2>{{productoSeleccionado.idProducto ? 'Editar Producto' : 'Nuevo Producto'}}</h2>
+    
+    <div class="form-row">
+      <input type="text" placeholder="Código" [(ngModel)]="productoSeleccionado.codigo">
+      <input type="text" placeholder="Nombre" [(ngModel)]="productoSeleccionado.nombre">
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-primary" (click)="guardarProducto()">
+        {{productoSeleccionado.idProducto ? 'Actualizar' : 'Guardar'}}
+      </button>
+      <button class="btn-secondary" (click)="limpiarSeleccion()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Buscador -->
+  <div class="buscador">
+    <input type="text" placeholder="Buscar producto por cualquier campo..." [(ngModel)]="busqueda">
+  </div>
+
+  <!-- Tabla en card -->
+  <div class="card tabla-card">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Código</th>
+          <th>Nombre</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of productosFiltrados">
+          <td>{{p.idProducto}}</td>
+          <td>{{p.codigo}}</td>
+          <td>{{p.nombre}}</td>
+          <td>
+            <button class="btn-primary" (click)="editar(p)">Editar</button>
+            <button class="btn-secondary" (click)="eliminar(p)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

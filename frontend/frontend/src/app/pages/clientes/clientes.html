@@ -1,0 +1,71 @@
+<div class="clientes-container">
+
+  <h1>Gestión de Clientes</h1>
+
+  <!-- Formulario en card -->
+  <div class="card formulario">
+    <h2>{{clienteSeleccionado.idCliente ? 'Editar Cliente' : 'Nuevo Cliente'}}</h2>
+    
+    <div class="form-row">
+      <input type="text" placeholder="Nombre" [(ngModel)]="clienteSeleccionado.nombre">
+      <input type="text" placeholder="Ciudad" [(ngModel)]="clienteSeleccionado.ciudad">
+    </div>
+
+    <div class="form-row">
+      <input type="number" placeholder="Edad" [(ngModel)]="clienteSeleccionado.edad">
+      <select [(ngModel)]="clienteSeleccionado.genero">
+        <option value="">Seleccionar género</option>
+        <option value="F">F</option>
+        <option value="M">M</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <input type="date" [(ngModel)]="clienteSeleccionado.fechaRegistro">
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-primary" (click)="guardarCliente()">
+        {{clienteSeleccionado.idCliente ? 'Actualizar' : 'Guardar'}}
+      </button>
+      <button class="btn-secondary" (click)="limpiarSeleccion()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Buscador -->
+  <div class="buscador">
+    <input type="text" placeholder="Buscar cliente por cualquier campo..." [(ngModel)]="busqueda">
+  </div>
+
+  <!-- Tabla en card -->
+  <div class="card tabla-card">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Ciudad</th>
+          <th>Edad</th>
+          <th>Género</th>
+          <th>Fecha Registro</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of clientesFiltrados">
+          <td>{{c.idCliente}}</td>
+          <td>{{c.nombre}}</td>
+          <td>{{c.ciudad}}</td>
+          <td>{{c.edad}}</td>
+          <td>{{c.genero}}</td>
+          <td>{{c.fechaRegistro | date:'dd/MM/yyyy'}}</td>
+          <td>
+            <button class="btn-primary" (click)="editar(c)">Editar</button>
+            <button class="btn-secondary" (click)="eliminar(c)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

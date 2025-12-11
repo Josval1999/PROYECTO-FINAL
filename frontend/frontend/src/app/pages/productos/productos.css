@@ -1,0 +1,116 @@
+.productos-container {
+  padding: 20px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #1f2937;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(12,17,43,0.08);
+  margin-bottom: 20px;
+}
+
+.formulario h2 {
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.buscador {
+  margin: 10px 0;
+  text-align: right;
+}
+
+.buscador input {
+  padding: 8px 10px;
+  width: 250px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+}
+
+.tabla-card {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla thead th {
+  background: gray;
+  color: white;
+  padding: 10px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.tabla tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.btn-primary {
+  background: green;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  background: #6b7280;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary:hover { opacity: 0.9; }
+.btn-secondary:hover { opacity: 0.9; }
+
+@media (max-width: 768px) {
+  .form-row { flex-direction: column; }
+  .buscador input { width: 100%; }
+}

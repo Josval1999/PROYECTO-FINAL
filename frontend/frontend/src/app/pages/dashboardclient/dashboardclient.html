@@ -1,0 +1,188 @@
+<div class="card filtro">
+  <h2>Mostrar clientes desde:</h2>
+
+  <div class="fila">
+    <input type="date" [(ngModel)]="fechaSeleccionada">
+    <div class="btn-container">
+</div>
+
+    <button class="btn-primary" (click)="cargarRecientes()">Actualizar</button>
+  </div>
+
+  <h4 class="subtitulo">Clientes registrados desde {{ fechaSeleccionada }}</h4>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>ID</th><th>Nombre</th><th>Ciudad</th><th>Edad</th><th>Género</th><th>Fecha</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of clientesRecientes">
+        <td>{{ c.idCliente }}</td>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.ciudad }}</td>
+        <td>{{ c.edad }}</td>
+        <td>{{ c.genero }}</td>
+        <td>{{ c.fechaRegistro }}</td>
+
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===============================================
+     KPI PRINCIPAL
+     =============================================== -->
+<div class="card total kpi-principal">
+  <h2>{{ totalClientes }}</h2>
+  <p>Total de clientes registrados</p>
+</div>
+
+
+<!-- ===============================================
+     GRAFICOS PRINCIPALES (2 COLUMNAS RESPONSIVE)
+     =============================================== -->
+<div class="charts-grid">
+  <div class="card grafico">
+    <h3>Clientes por Ciudad</h3>
+    <canvas baseChart [data]="ciudadChart" [type]="barType"></canvas>
+  </div>
+
+  <div class="card grafico">
+    <h3>Clientes por Género</h3>
+    <canvas style="max-height: 400px;" baseChart [data]="generoChart" [type]="pieType"></canvas>
+  </div>
+</div>
+
+<section class="reports">
+
+  <h2 class="section-title">Reportes avanzados & KPIs</h2>
+
+  <!-- KPIs modernos -->
+  <div class="kpi-row">
+    <div class="card kpi">
+      <small>Total clientes</small>
+      <h3>{{ totalClientes }}</h3>
+    </div>
+
+    <div class="card kpi">
+      <small>Edad promedio</small>
+      <h3>{{ promedioEdad }}</h3>
+    </div>
+
+    <div class="card kpi">
+      <small>Ciudades registradas</small>
+      <h3>{{ totalsByCity.length }}</h3>
+    </div>
+
+  </div>
+
+
+  <!-- GRID GRANDE DE GRAFICOS (2 COLUMNAS RESPONSIVE) -->
+  <div class="charts-grid">
+
+    <div class="card grafico">
+      <h4>Rango de edades</h4>
+      <canvas baseChart [data]="edadRangosChart" [type]="barType"></canvas>
+    </div>
+
+    <div class="card grafico">
+      <h4>Registros por mes</h4>
+      <canvas baseChart [data]="mensualChart" [type]="lineType"></canvas>
+    </div>
+
+    <div class="card grafico">
+      <h4>Top 5 ciudades</h4>
+      <canvas baseChart [data]="top5Chart" [type]="'bar'"></canvas>
+    </div>
+
+    <div class="card grafico">
+      <h4>Crecimiento acumulado</h4>
+      <canvas baseChart [data]="crecimientoProyChart" [type]="lineType"></canvas>
+    </div>
+
+    <div class="card grafico">
+      <h4>Día de la semana</h4>
+      <canvas baseChart [data]="diaSemanaChart" [type]="barType"></canvas>
+    </div>
+
+    <div class="card grafico">
+      <h4>Edad promedio por ciudad</h4>
+      <canvas baseChart [data]="avgEdadCiudadChart" [type]="barType"></canvas>
+    </div>
+
+    <div class="card grafico">
+      <h4>Género por mes</h4>
+      <canvas baseChart [data]="generoPorMesChart" [type]="'bar'"></canvas>
+    </div>
+
+
+    <div class="card grafico">
+      <h4>Participación por ciudad</h4>
+      <canvas baseChart [data]="donutCiudadChart" [type]="doughnutType"></canvas>
+    </div>
+
+    <div class="card grafico">
+      <h4>Mixto (barras + línea)</h4>
+      <canvas baseChart [data]="mixtoCiudadEdadChart" [type]="'bar'"></canvas>
+    </div>
+
+  </div>
+
+
+  <!-- TABLAS AVANZADAS -->
+  <div class="tables-row">
+
+    <div class="card">
+      <h4>Totales por ciudad</h4>
+      <table class="small-table">
+        <thead><tr><th>Ciudad</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let t of totalsByCity">
+            <td>{{ t.ciudad }}</td><td>{{ t.total }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>Totales por género</h4>
+      <table class="small-table">
+        <thead><tr><th>Género</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let g of totalsByGender">
+            <td>{{ g.genero }}</td><td>{{ g.total }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>Top 5 más jóvenes</h4>
+      <table class="small-table">
+        <thead><tr><th>Nombre</th><th>Edad</th><th>Ciudad</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let p of topYoung">
+            <td>{{ p.nombre }}</td><td>{{ p.edad }}</td><td>{{ p.ciudad }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>Top 5 mayores</h4>
+      <table class="small-table">
+        <thead><tr><th>Nombre</th><th>Edad</th><th>Ciudad</th></thead>
+        <tbody>
+          <tr *ngFor="let p of topOld">
+            <td>{{ p.nombre }}</td><td>{{ p.edad }}</td><td>{{ p.ciudad }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,55 @@
+
+<!-- KPI Total Ventas -->
+<div class="kpi-row">
+  <div class="kpi card">
+    <h1>Total Ventas</h1>
+    <h3>{{ totalVentas | currency:'USD' }}</h3>
+  </div>
+</div>
+
+<!-- Selección de Año -->
+<div class="filtro card">
+  <label for="anio">Seleccionar Año:</label>
+  <select id="anio" (change)="cambiarAnio($event)" [value]="anioSeleccionado">
+    <option *ngFor="let anio of [2022,2023,2024,2025]" [value]="anio">{{ anio }}</option>
+  </select>
+</div>
+
+<!-- Gráficos -->
+<div class="charts-grid">
+  <div class="grafico card">
+    <h4>Ventas por Mes</h4>
+    <canvas baseChart [data]="chartVentasMes" chartType="bar"></canvas>
+  </div>
+
+  <div class="grafico card">
+    <h4>Ventas por Sucursal</h4>
+    <canvas baseChart [data]="chartVentasSucursal" chartType="pie"></canvas>
+  </div>
+
+  <div class="grafico card">
+    <h4>Ventas por Producto</h4>
+    <canvas baseChart [data]="chartVentasProducto" chartType="doughnut"></canvas>
+  </div>
+</div>
+
+<!-- Reportes Detallados -->
+<div class="reports">
+  <div class="section-title">Detalle Ventas por Sucursal</div>
+  <div class="tables-row">
+    <div class="card" *ngFor="let s of ventasSucursal">
+      <h4>{{ s.sucursal || 'No asignado' }}</h4>
+      <p>Cantidad Ventas: {{ s.cantidadVentas }}</p>
+      <p>Total: {{ s.totalVenta | currency:'USD' }}</p>
+    </div>
+  </div>
+
+  <div class="section-title">Detalle Ventas por Producto</div>
+  <div class="tables-row">
+    <div class="card" *ngFor="let p of ventasProducto">
+      <h4>{{ p.productoNombre }}</h4>
+      <p>Cantidad Ventas: {{ p.cantidadVentas }}</p>
+      <p>Total: {{ p.totalVenta | currency:'USD' }}</p>
+    </div>
+  </div>
+</div>
